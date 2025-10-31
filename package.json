@@ -1,5 +1,5 @@
 {
-  "name": "daily-two-app",
+  "name": "dailytwo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,15 +8,29 @@
     "start": "next start"
   },
   "dependencies": {
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "next": "16.0.0"
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.4",
+    "@mui/material": "^7.3.4",
+    "@types/react-calendar": "^3.9.0",
+    "browser-image-compression": "^2.0.2",
+    "firebase": "^12.4.0",
+    "firebase-admin": "^13.5.0",
+    "framer-motion": "^12.23.24",
+    "next": "^16.0.1",
+    "react": "^19.2.0",
+    "react-calendar": "^6.0.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.3.0",
+    "web-push": "^3.6.7",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
-    "babel-plugin-react-compiler": "1.0.0",
-    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
+    "babel-plugin-react-compiler": "1.0.0",
+    "typescript": "^5"
   }
 }
