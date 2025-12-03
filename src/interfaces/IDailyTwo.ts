@@ -61,6 +61,18 @@ export interface ProfileState {
     fetchProfile: (token: string) => Promise<void>
 }
 
-export type HistoricoDia = { dia: string; concluido: boolean }
+export type HistoricoDia = { dia: string, concluido: boolean }
 
 export const ANIMATION_DURATION = 0.5
+
+export interface PlanCardProps {
+    title: string
+    price: string
+    description: string
+    features: string[]
+    priceId?: string // ID do preço da Stripe (opcional para o plano grátis)
+    isFeatured?: boolean
+    isCurrentPlan?: boolean // Para saber se é o plano atual do usuário
+    isLoading: boolean
+    onSubscribe: (priceId: string) => void // A função que será chamada no clique
+}

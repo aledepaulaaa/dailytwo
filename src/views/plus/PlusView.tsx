@@ -1,13 +1,22 @@
 // /src/views/PlusView.tsx
 'use client'
-import {
-    Box, Typography, Grid, Card, CardContent, Button, List,
-    ListItem, ListItemIcon, ListItemText, ToggleButtonGroup, ToggleButton
-} from '@mui/material'
+import useAssinatura from '@/app/hooks/useAssinatura'
 import { CheckCircleOutline } from '@mui/icons-material'
-import { useState } from 'react'
+import { PlanCardProps } from '@/interfaces/IDailyTwo'
+import { Box, Typography, Grid, Card, CardContent,
+Button, List, ListItem, ListItemIcon, ListItemText, CircularProgress } from '@mui/material'
 
-const PlanCard = ({ title, price, description, features, isFeatured = false }: any) => (
+const PlanCard = ({
+    title,
+    price,
+    description,
+    features,
+    priceId,
+    isFeatured = false,
+    isCurrentPlan = false,
+    isLoading,
+    onSubscribe
+}: PlanCardProps) => (
     <Card variant="outlined"
         sx={{
             height: '100%',
@@ -33,56 +42,68 @@ const PlanCard = ({ title, price, description, features, isFeatured = false }: a
             </List>
         </CardContent>
         <Box sx={{ p: 2 }}>
-            <Button fullWidth variant={isFeatured ? 'contained' : 'outlined'} color="primary">
-                {isFeatured ? 'Assinar Plus' : 'Seu plano atual'}
+            <Button
+                fullWidth
+                color="primary"
+                variant={isFeatured ? 'contained' : 'outlined'}
+                disabled={isCurrentPlan || (isFeatured && isLoading)}
+                onClick={() => priceId && onSubscribe(priceId)}
+            >
+                {isCurrentPlan
+                    ? 'Seu plano atual'
+                    : isFeatured && isLoading
+                        ? <CircularProgress size={24} color="inherit" />
+                        : `Assinar ${title}`
+                }
             </Button>
         </Box>
     </Card>
 )
 
 export default function PlusView() {
-    const [planType, setPlanType] = useState('personal');
+    const { isLoading, handleSubscribe } = useAssinatura()
+    const currentUserPlan: any = 'free'
 
     return (
         <Box sx={{ p: 4, maxWidth: 1200, margin: 'auto' }}>
             <Typography variant="h3" component="h1" sx={{ textAlign: 'center', mb: 2, fontWeight: 'bold' }}>
                 Faça upgrade do seu plano
             </Typography>
-            <Box sx={{ display: 'flex', justifyContent: 'center', mb: 4 }}>
-                <ToggleButtonGroup
-                    color="primary"
-                    value={planType}
-                    exclusive
-                    onChange={(e, newValue) => setPlanType(newValue)}
-                >
-                    <ToggleButton value="personal">Pessoal</ToggleButton>
-                    <ToggleButton value="business">Business</ToggleButton>
-                </ToggleButtonGroup>
-            </Box>
             <Grid container spacing={4} alignItems="stretch">
                 <Grid >
                     <PlanCard
                         title="Grátis"
                         price="0"
                         description="Inteligência para tarefas do dia a dia"
-                        features={['Acessar as GPT-3', 'Carregamento de arquivos limitado', 'Geração de imagens com marca dágua']}
+                        features={['2 focos por dia', 'Gamificação básica', 'Histórico de 7 dias']}
+                        isLoading={isLoading}
+                        isCurrentPlan={currentUserPlan === 'free'}
+                        onSubscribe={() => { }}
                     />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <PlanCard
                         title="Plus"
                         price="20"
+                        priceId={process.env.NEXT_PUBLIC_STRIPE_PLUS_PLAN_PRICE_ID}
                         description="Mais acesso à inteligência avançada"
-                        features={['Acesso a GPT-4 com reflexão avançada', 'Mensagens e carregamentos ilimitados', 'Criação de imagens com maior velocidade']}
+                        features={['Até 5 focos por dia', 'Acesso a profissionais', '2 dicas por mês']}
                         isFeatured
+                        isLoading={isLoading}
+                        isCurrentPlan={currentUserPlan === 'plus'}
+                        onSubscribe={handleSubscribe}
                     />
                 </Grid>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <PlanCard
-                        title="Pro"
+                        title="Premium"
                         price="-"
+                        priceId={process.env.NEXT_PUBLIC_STRIPE_PREMIUM_PLAN_PRICE_ID}
                         description="Acesso completo ao melhor do DailyTwo"
-                        features={['GPT-4 com reflexão Pro', 'Mensagens em carregamentos ilimitados', 'Criação de imagens otimizada e mais rápida']}
+                        features={['Até 10 focos por dia', 'Contato direto com profissionais', 'Rede social interna']}
+                        isLoading={isLoading}
+                        isCurrentPlan={currentUserPlan === 'premium'}
+                        onSubscribe={handleSubscribe}
                     />
                 </Grid>
             </Grid>

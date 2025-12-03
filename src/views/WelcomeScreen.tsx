@@ -54,7 +54,7 @@ export default function WelcomeScreen() {
                     background: `radial-gradient(circle at center, ${theme.palette.primary.dark}33 0%, transparent 40%)`,
                 }}
                 animate={{ rotate: 360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: 'linear' }} // Reduzido de 40s para 30s
+                transition={{ duration: 30, repeat: Infinity, ease: 'linear' }} 
             />
             <motion.div
                 style={{
@@ -65,30 +65,48 @@ export default function WelcomeScreen() {
                     background: `radial-gradient(circle at center, ${theme.palette.secondary.dark}22 0%, transparent 35%)`,
                 }}
                 animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }} // Reduzido de 30s para 25s
+                transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }} 
             />
-            {/* ✅ 2. SVGs Rotativos e com Movimento na Tela */}
+            {/* ✅ 2. SVGs Rotativos e com Movimento na Tela (AJUSTADO PARA VISIBILIDADE EM TODAS AS TELAS) */}
             <motion.img
                 src="/svg/circle-1.svg"
                 alt="decorative circle"
-                style={{ position: 'absolute', top: '-20%', left: '-15%', opacity: 0.5, zIndex: 1 }}
+                // Ajuste: Reduzido o offset negativo e usando 'vmax' para garantir um tamanho grande e visível
+                style={{ 
+                    position: 'absolute', 
+                    top: '-15%', // Mais próximo do canto
+                    left: '-15%', // Mais próximo do canto
+                    opacity: 0.2, 
+                    zIndex: 1, 
+                    width: '60vmax', // Usa o maior entre viewport width/height
+                    maxWidth: '900px' 
+                }}
                 // Adicionamos animação de movimento (x e y) com keyframes
                 animate={{
-                    x: ['0%', '15%', '-5%', '0%'], // Movimento horizontal suave
-                    y: ['0%', '-5%', '10%', '0%'], // Movimento vertical suave
+                    x: ['0%', '15%', '-5%', '0%'], 
+                    y: ['0%', '-5%', '10%', '0%'], 
                     rotate: 360,
                 }}
                 transition={{
-                    duration: 20, // Rotação e Movimento mais rápidos
+                    duration: 20, 
                     repeat: Infinity,
                     ease: 'easeInOut',
-                    times: [0, 0.5, 0.7, 1], // Pontos de parada dos keyframes
+                    times: [0, 0.5, 0.7, 1], 
                 }}
             />
             <motion.img
                 src="/svg/circle-2.svg"
                 alt="decorative circle"
-                style={{ position: 'absolute', bottom: '-25%', right: '-20%', opacity: 0.6, zIndex: 1 }}
+                // Ajuste: Reduzido o offset negativo e usando 'vmax' para garantir um tamanho grande e visível
+                style={{ 
+                    position: 'absolute', 
+                    bottom: '-20%', // Mais próximo do canto
+                    right: '-20%', // Mais próximo do canto
+                    opacity: 0.2, 
+                    zIndex: 1, 
+                    width: '80vmax', // Usa o maior entre viewport width/height
+                    maxWidth: '1100px' 
+                }}
                 // Adicionamos animação de movimento (x e y) com keyframes
                 animate={{
                     x: ['0%', '-10%', '10%', '0%'],
@@ -96,7 +114,7 @@ export default function WelcomeScreen() {
                     rotate: -360,
                 }}
                 transition={{
-                    duration: 10, // Rotação e Movimento mais rápidos (duração diferente para variedade)
+                    duration: 10, 
                     repeat: Infinity,
                     ease: 'easeInOut',
                     times: [0, 0.25, 0.75, 1],
@@ -106,7 +124,6 @@ export default function WelcomeScreen() {
             <Box sx={{ zIndex: 2, position: 'relative', maxWidth: 400 }}>
                 {/* Animação de entrada do Daily Two */}
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}>
-                    {/* <Typography variant="h6" sx={{ color: 'text.secondary', fontWeight: 'light', textAlign: 'left' }}>Daily Two</Typography> */}
                     <Stack alignItems="center" direction="row">
                         <LogoDailyTwo size={150} />
                     </Stack>
@@ -134,14 +151,14 @@ export default function WelcomeScreen() {
                     <Button
                         onClick={hideWelcomeScreen}
                         sx={{
-                            color: 'white', // Cor mais contrastante para o texto do botão
-                            bgcolor: theme.palette.secondary.main, // Fundo primário para destacar
+                            color: 'white', 
+                            bgcolor: theme.palette.secondary.main, 
                             '&:hover': {
                                 bgcolor: theme.palette.primary.dark,
                             },
-                            borderRadius: 999, // Botão mais arredondado
-                            width: '100%', // Ocupa toda a largura do Box
-                            boxShadow: `0 4px 15px ${theme.palette.primary.main}50`, // Sombra suave
+                            borderRadius: 999, 
+                            width: '100%', 
+                            boxShadow: `0 4px 15px ${theme.palette.primary.main}50`, 
                             '& .MuiButton-endIcon': {
                                 backgroundColor: theme.palette.secondary.dark,
                                 borderRadius: '50%',
@@ -154,7 +171,7 @@ export default function WelcomeScreen() {
                                 transition: 'transform 0.5s ease, background-color 0.3s ease',
                             },
                             '&:hover .MuiButton-endIcon': {
-                                transform: 'scale(1.1) rotate(360deg)', // Efeito de giro no hover
+                                transform: 'scale(1.1) rotate(360deg)', 
                                 backgroundColor: theme.palette.secondary.light,
                             },
                         }}

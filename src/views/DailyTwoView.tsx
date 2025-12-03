@@ -4,15 +4,14 @@ import React from 'react'
 import { useSnackbar } from '@/context/SnackbarContext'
 import ActiveStateView from '@/components/tarefas/ActiveStateView'
 import { useDailyTwoStore } from '@/app/store/dailyTwoStore'
-import { glassmorphismStyle } from '@/theme/effects'
 import { DailyTask } from '@/interfaces/IDailyTwo'
 import ConversationalFormView from '@/components/ConversationalFormView'
+import FocusTimerView from '@/views/FocusTimerView'
 import { useAuthStore } from '@/app/store/authStore'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Box, Skeleton, Typography, useTheme } from '@mui/material'
+import { Box, Skeleton, Typography } from '@mui/material'
 
 export default function DailyTwoView() {
-    const theme = useTheme()
     const { openSnackbar } = useSnackbar()
     const { user } = useAuthStore()
 
@@ -101,12 +100,13 @@ export default function DailyTwoView() {
                         />
                     )
                 ) : (
-                    <ActiveStateView
-                        tasks={dailyTasks!}
-                        isDayCompleted={isDayCompleted}
-                        onToggleDone={alternarTarefaConcluida}
-                        onResetDay={handleResetDay}
-                    />
+                    <FocusTimerView />
+                    // <ActiveStateView
+                    //     tasks={dailyTasks!}
+                    //     isDayCompleted={isDayCompleted}
+                    //     onToggleDone={alternarTarefaConcluida}
+                    //     onResetDay={handleResetDay}
+                    // />
                 )}
             </AnimatePresence>
         </Box>
